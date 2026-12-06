@@ -34,7 +34,7 @@ jobs:
         run: |
           if [ ! -f "android/build.gradle" ] && [ ! -f "android/build.gradle.kts" ]; then
             echo "Scaffolding missing Android files..."
-            flutter create . --platforms=android --org "com.yossefjoo" --project-name "tv_library_info"
+            flutter create . --platforms=android --org "com.yossefjoo" --project-name "angeltime"
           fi
           chmod +x android/gradlew || true
 
@@ -104,7 +104,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ github.run_number }}
-          name: 'tv-library-info — Build #${{ github.run_number }}'
+          name: 'AngelTime — Build #${{ github.run_number }}'
           files: |
             build/app/outputs/flutter-apk/app-release.apk
         env:
