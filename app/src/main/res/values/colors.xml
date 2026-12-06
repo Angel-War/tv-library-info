@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background_dark">#121212</color>
+    <color name="surface_dark">#1E1E1E</color>
+    <color name="accent_gold">#C9A227</color>
+    <color name="text_light">#FFFFFF</color>
+    <color name="text_muted">#B0B0B0</color>
+    <color name="tab_selected">#C9A227</color>
+    <color name="tab_normal">#333333</color>
+</resources>

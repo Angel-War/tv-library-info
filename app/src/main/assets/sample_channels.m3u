@@ -1,0 +1,5 @@
+#EXTM3U
+#EXTINF:-1,تعليق عربي — مباراة 1
+https://example.com/audio/match1-arabic.mp3
+#EXTINF:-1,تعليق عربي — مباراة 2
+https://example.com/audio/match2-arabic.mp3

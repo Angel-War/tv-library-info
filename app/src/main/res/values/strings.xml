@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AngelWar</string>
+    <string name="tab_audio">الصوتيات</string>
+    <string name="tab_settings">الإعداد</string>
+    <string name="tab_help">المساعدة</string>
+    <string name="load_from_file">من ملف</string>
+    <string name="load_from_url">من رابط</string>
+    <string name="scan_storage">بحث في التخزين</string>
+    <string name="stop_playback">إيقاف التشغيل</string>
+    <string name="url_hint">الصق رابط قائمة تشغيل أو ملف صوتي هنا</string>
+    <string name="playing_channel">يُشغَّل الآن: %1$s</string>
+    <string name="playback_stopped">توقف التشغيل</string>
+    <string name="service_not_ready">الخدمة ليست جاهزة بعد، جرّب بعد لحظات</string>
+    <string name="no_channels_found">لم يُعثر على قنوات صوتية</string>
+    <string name="enter_url_first">اكتب الرابط أولاً</string>
+    <string name="url_load_failed">تعذّر تحميل الرابط</string>
+    <string name="delay_title">تأخير الفيديو (التايم شيفت)</string>
+    <string name="delay_value">التأخير الحالي: %1$d ثانية</string>
+    <string name="quiet_sync_title">كتم صوت التلفزيون أثناء التعليق العربي (QuietSync)</string>
+    <string name="capture_mode_title">طريقة التقاط صوت البث</string>
+    <string name="capture_mode_value">طريقة الالتقاط: %1$s</string>
+    <string name="setup_adb">إعداد ADB المحلي (المنفذ 5556)</string>
+    <string name="adb_enabled">تم تفعيل ADB الشبكي</string>
+    <string name="adb_failed">تعذّر تفعيل ADB — امنح الصلاحية من الكمبيوتر أولاً</string>
+    <string name="adb_permission_needed">هذه الخطوة تحتاج صلاحية WRITE_SECURE_SETTINGS — نفّذ من الكمبيوتر: adb shell pm grant com.zhe.tv android.permission.WRITE_SECURE_SETTINGS</string>
+    <string name="auto_start_title">تشغيل الخدمة تلقائياً مع الإقلاع</string>
+    <string name="update_url_title">رابط فحص التحديثات (اختياري)</string>
+    <string name="check_update">فحص التحديثات</string>
+    <string name="update_available">يوجد تحديث جديد: %1$s</string>
+    <string name="no_update">لا يوجد تحديث جديد</string>
+    <string name="version_value">النسخة: %1$s</string>
+    <string name="notification_channel_name">تشغيل القنوات الصوتية</string>
+    <string name="service_idle">لا توجد قناة تُشغَّل الآن</string>
+    <string name="sync_mode_title">وضع المزامنة</string>
+    <string name="mode_audio_only">الصوتية فقط (تُكتم القناة فوراً)</string>
+    <string name="mode_channel_until_synced">صوت القناة حتى تنجح المزامنة ثم الصوتية</string>
+    <string name="sync_now">زامن الآن</string>
+    <string name="sync_not_started">لم تتم المزامنة بعد — اختر قناة ثم اضغط "زامن الآن"</string>
+    <string name="syncing">جارٍ المزامنة…</string>
+    <string name="sync_done">تمت المزامنة ✓</string>
+    <string name="sync_failed">فشلت المزامنة — تأكد من صوت البث والملف المرفوع وحاول مجدداً</string>
+    <string name="select_channel_first">اختر قناة صوتية أولاً</string>
+    <string name="help_text">طريقة الاستخدام:\n\n1. ارفع قناة صوتية عربية: من تبويب "الصوتيات" اختر "من ملف" وحدد ملف قائمة تشغيل (M3U/CFG/TXT) أو ملفاً صوتياً، أو الصق رابطاً في خانة الرابط واضغط "من رابط". يمكنك أيضاً الضغط على "بحث في التخزين" للعثور على الملفات في مجلد Download أو الفلاشة.\n\n2. افتح لوحة القنوات بضغطتين على زر AUDIO الأحمر في الريموت، واختر قناة صوتية عربية من القائمة. الاختيار وحده لا يشغّل شيئاً — صوت القناة الأصلي يستمر.\n\n3. اختر وضع المزامنة: "الصوتية فقط" (تُكتم القناة فوراً) أو "صوت القناة حتى تنجح المزامنة ثم الصوتية"، ثم اضغط "زامن الآن". يقوم التطبيق تلقائياً بالتقاط صوت البث، ومطابقة الصوت المرفوع، وحساب فرق التوقيت، وضبط تأخير الفيديو، وكتم صوت القناة — حتى تظهر "تمت المزامنة ✓".\n\n4. عند تغيير القناة يعود صوت القناة ويتوقف الصوت العربي، ويجب المزامنة من جديد بضغطة "زامن الآن".\n\n5. من تبويب "الإعداد" اضبط تأخير الفيديو (0–60 ثانية) يدوياً إذا احتجت، وفعّل أو أوقف QuietSync، واختر طريقة الالتقاط (ADB أو DVB).\n\n6. للتحكم بالريموت: فعّل خدمة AngelWar من إعدادات إمكانية الوصول في الجهاز. زر AUDIO الأحمر بضغطة واحدة يبدّل تشغيل القناة المتزامنة، وF1 + رقم يختار قناة (اختيار فقط، بلا مزامنة).\n\n7. التقاط DVB يعمل فقط على ريسيفر فيه واجهة DVB حقيقية. على الأجهزة الأخرى استخدم طريقة ADB.</string>
+</resources>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AngelWar</string>
+    <string name="tab_audio">Audio</string>
+    <string name="tab_settings">Settings</string>
+    <string name="tab_help">Help</string>
+    <string name="load_from_file">From file</string>
+    <string name="load_from_url">From link</string>
+    <string name="scan_storage">Scan storage</string>
+    <string name="stop_playback">Stop playback</string>
+    <string name="url_hint">Paste a playlist or audio file link here</string>
+    <string name="playing_channel">Now playing: %1$s</string>
+    <string name="playback_stopped">Playback stopped</string>
+    <string name="service_not_ready">Service is not ready yet, try again in a moment</string>
+    <string name="no_channels_found">No audio channels found</string>
+    <string name="enter_url_first">Enter the link first</string>
+    <string name="url_load_failed">Could not load the link</string>
+    <string name="delay_title">Video delay (timeshift)</string>
+    <string name="delay_value">Current delay: %1$d seconds</string>
+    <string name="quiet_sync_title">Mute the TV audio while the Arabic commentary plays (QuietSync)</string>
+    <string name="capture_mode_title">Live audio capture method</string>
+    <string name="capture_mode_value">Capture method: %1$s</string>
+    <string name="setup_adb">Set up local ADB (port 5556)</string>
+    <string name="adb_enabled">Network ADB enabled</string>
+    <string name="adb_failed">Could not enable ADB — grant the permission from a computer first</string>
+    <string name="adb_permission_needed">This step needs WRITE_SECURE_SETTINGS — run from a computer: adb shell pm grant com.zhe.tv android.permission.WRITE_SECURE_SETTINGS</string>
+    <string name="auto_start_title">Start the service automatically on boot</string>
+    <string name="update_url_title">Update check URL (optional)</string>
+    <string name="check_update">Check for updates</string>
+    <string name="update_available">A new update is available: %1$s</string>
+    <string name="no_update">No update available</string>
+    <string name="version_value">Version: %1$s</string>
+    <string name="notification_channel_name">Audio channel playback</string>
+    <string name="service_idle">No channel is playing now</string>
+    <string name="sync_mode_title">Sync mode</string>
+    <string name="mode_audio_only">Audio only (mute the channel immediately)</string>
+    <string name="mode_channel_until_synced">Channel audio until sync succeeds, then audio</string>
+    <string name="sync_now">Sync now</string>
+    <string name="sync_not_started">Not synced yet — pick a channel, then tap "Sync now"</string>
+    <string name="syncing">Syncing…</string>
+    <string name="sync_done">Synced ✓</string>
+    <string name="sync_failed">Sync failed — check the live audio and the uploaded file, then try again</string>
+    <string name="select_channel_first">Pick an audio channel first</string>
+    <string name="help_text">How to use:\n\n1. Upload an Arabic audio channel: from the "Audio" tab choose "From file" and pick a playlist (M3U/CFG/TXT) or an audio file, or paste a link and tap "From link". You can also tap "Scan storage" to find files in the Download folder or a USB drive.\n\n2. Open the channel panel with a double-press of the red AUDIO button on the remote, and pick an Arabic audio channel from the list. Picking a channel alone plays nothing — the original channel audio keeps playing.\n\n3. Pick a sync mode: "Audio only" (mute the channel immediately) or "Channel audio until sync succeeds, then audio", then tap "Sync now". The app automatically captures the live audio, matches your uploaded audio, calculates the time offset, adjusts the video delay, and mutes the channel audio — until "Synced ✓" appears.\n\n4. When the channel changes, the channel audio comes back and the Arabic audio stops, and you must sync again with "Sync now".\n\n5. In "Settings", adjust the video delay (0–60 seconds) manually if needed, turn QuietSync on or off, and choose the capture method (ADB or DVB).\n\n6. Remote control: enable the AngelWar service in the device Accessibility settings. One press of the red AUDIO button toggles the already-synced channel, and F1 + a number selects a channel (selection only, no sync).\n\n7. DVB capture only works on a receiver with a real DVB interface. On other devices use the ADB method.</string>
+</resources>
