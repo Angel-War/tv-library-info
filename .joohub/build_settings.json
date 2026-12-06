@@ -1,0 +1,15 @@
+{
+  "buildMode": "release_apk",
+  "templateId": "standard_release",
+  "useSecretsSigning": false,
+  "enableR8Minify": false,
+  "buildBothApkAndAab": false,
+  "linkedRepoOwner": "Angel-War",
+  "linkedRepoName": "tv-library-info",
+  "linkedBranch": "main",
+  "flavor": "",
+  "versionName": "1.0.0",
+  "versionCode": 1,
+  "signingMode": "buildWithSigning",
+  "preservePreviousArtifacts": true
+}

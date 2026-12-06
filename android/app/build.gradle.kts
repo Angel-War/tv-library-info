@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.yossefjoo.angelwarcleansource"
+    namespace = "com.yossefjoo.ecommercepro"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -15,7 +15,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.yossefjoo.angelwarcleansource"
+        applicationId = "com.yossefjoo.ecommercepro"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
