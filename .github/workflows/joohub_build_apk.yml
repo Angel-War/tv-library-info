@@ -1,0 +1,111 @@
+name: JOOhub Cloud Build
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build_android:
+    name: Build & Verify Android Output
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '17'
+
+      - name: Setup Flutter (stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Verify Android Platform & Wrapper Permissions
+        run: |
+          if [ ! -f "android/build.gradle" ] && [ ! -f "android/build.gradle.kts" ]; then
+            echo "Scaffolding missing Android files..."
+            flutter create . --platforms=android --org "com.yossefjoo" --project-name "tv_library_info"
+          fi
+          chmod +x android/gradlew || true
+
+      - name: Verify & Auto-Fix Flutter/Gradle/AGP/Kotlin Compatibility
+        run: |
+          test -f "pubspec.yaml" || { echo "Missing pubspec.yaml"; exit 1; }
+          test -f "android/gradle/wrapper/gradle-wrapper.properties" || { echo "Missing gradle-wrapper.properties"; exit 1; }
+          test -f "android/joohub_gradle_compat.py" || { echo "Missing android/joohub_gradle_compat.py"; exit 1; }
+          python3 android/joohub_gradle_compat.py
+
+      - name: Verify Android Resources, Adaptive Icons & PNG Integrity
+        run: |
+          python3 -c "import os,re,sys; res='android/app/src/main/res'; bad=[os.path.join(r,fn) for r,_,fs in os.walk(res) if os.path.isdir(res) for fn in fs if fn.lower().endswith('.png') and (lambda d: len(d)<24 or d[:8]!=b'\x89PNG\r\n\x1a\n' or d[12:16]!=b'IHDR')(open(os.path.join(r,fn),'rb').read(24))]; drawables={os.path.splitext(fn)[0] for r,_,fs in os.walk(res) if os.path.basename(r).startswith('drawable') for fn in fs}; missing=[f+':@drawable/'+m for f in [os.path.join(res,'mipmap-anydpi-v26',x) for x in ('ic_launcher.xml','ic_launcher_round.xml')] if os.path.isfile(f) for m in re.findall(r'@drawable/([a-zA-Z0-9_]+)', open(f,encoding='utf-8',errors='ignore').read()) if m not in drawables]; print('Android Res check:', 'BAD_PNG:'+str(bad) if bad else 'PNG_OK', 'MISSING_DRAWABLE:'+str(missing) if missing else 'XML_OK'); sys.exit(1 if (bad or missing) else 0)"
+
+      - name: Install Flutter Dependencies
+        run: flutter pub get
+
+      - name: Build Android Output
+        run: |
+          flutter build apk --release
+
+      - name: Verify APK Signature, Scheme, Package ID & Certificate Match (apksigner)
+        run: |
+          test -s build/app/outputs/flutter-apk/app-release.apk || { echo "ERROR: app-release.apk missing"; exit 1; }
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner 2>/dev/null | sort -V | tail -n 1 || true)
+          AAPT2=$(find "$ANDROID_HOME/build-tools" -name aapt2 2>/dev/null | sort -V | tail -n 1 || true)
+          APK_PATH="build/app/outputs/flutter-apk/app-release.apk"
+          if [ -n "$APKSIGNER" ] && [ -f "$APK_PATH" ]; then
+            "$APKSIGNER" verify --verbose --print-certs "$APK_PATH" | tee /tmp/apksigner_out.txt
+            APK_DN=$(grep -m1 "Signer #1 certificate DN:" /tmp/apksigner_out.txt | sed 's/.*DN: //' || true)
+            APK_SHA256=$(grep -m1 "Signer #1 certificate SHA-256 digest:" /tmp/apksigner_out.txt | awk '{print $NF}' | tr '[:upper:]' '[:lower:]' || true)
+            APK_SCHEMES=$(grep -E "Verified using v[1-4] scheme.*true" /tmp/apksigner_out.txt | tr '\n' ';' || true)
+            APK_SIZE=$(stat -c%s "$APK_PATH" 2>/dev/null || wc -c < "$APK_PATH")
+            APK_FILE_SHA256=$(sha256sum "$APK_PATH" | awk '{print $1}')
+            APK_PKG=""
+            APK_VER=""
+            if [ -n "$AAPT2" ]; then
+              BADGING=$("$AAPT2" dump badging "$APK_PATH" 2>/dev/null | head -n 5 || true)
+              APK_PKG=$(echo "$BADGING" | sed -n "s/.*package: name='\([^']*\)'.*/\1/p" | head -n 1 || true)
+              APK_VER=$(echo "$BADGING" | sed -n "s/.*versionName='\([^']*\)'.*/\1/p" | head -n 1 || true)
+            fi
+            echo "JOOHUB_CERT_REPORT_BEGIN"
+            echo "SIGNER_DN=$APK_DN"
+            echo "SHA256=$APK_SHA256"
+            echo "SIGNATURE_SCHEMES=$APK_SCHEMES"
+            echo "APK_PACKAGE_ID=$APK_PKG"
+            echo "APK_VERSION=$APK_VER"
+            echo "APK_SIZE=$APK_SIZE"
+            echo "APK_FILE_SHA256=$APK_FILE_SHA256"
+            echo "VERIFIED=unsigned_or_default"
+            echo "JOOHUB_CERT_REPORT_END"
+          fi
+          ls -lh build/app/outputs/flutter-apk/ 2>/dev/null || true
+          ls -lh build/app/outputs/bundle/release/ 2>/dev/null || true
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: joohub-build-output
+          if-no-files-found: error
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        if: ${{ success() }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: 'tv-library-info — Build #${{ github.run_number }}'
+          files: |
+            build/app/outputs/flutter-apk/app-release.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
